@@ -261,7 +261,7 @@
                 <div class="bg-white dark:bg-gray-800 p-5 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 space-y-3">
                     <h3 class="font-bold text-blue-700 dark:text-blue-400 text-sm uppercase tracking-wide">Domenica 9 maggio</h3>
                     <div class="space-y-3">
-                        <div class="flex gap-3 items-start"><span class="shrink-0 w-12 text-xs font-black text-rose-600 pt-0.5">07:00</span><div><p class="text-sm font-bold text-gray-800 dark:text-white">Apre il Centro Maratona</p><p class="text-xs text-gray-500 dark:text-gray-400">Arena Daturi · aperto fino alle 16:00</p></div></div>
+                        <div class="flex gap-3 items-start"><span class="shrink-0 w-12 text-xs font-black text-rose-600 pt-0.5">07:00</span><div><p class="text-sm font-bold text-gray-800 dark:text-white">Apre il Centro Maratona</p><p class="text-xs text-gray-500 dark:text-gray-400">Arena Daturi · ritiro pettorali fino alle 9:00, Centro aperto fino alle 16:00</p></div></div>
                         <div class="flex gap-3 items-start"><span class="shrink-0 w-12 text-xs font-black text-rose-600 pt-0.5">09:30</span><div><p class="text-sm font-bold text-gray-800 dark:text-white">30ª PHM · partenza</p><p class="text-xs text-gray-500 dark:text-gray-400">Viale Risorgimento · mezza maratona 21,097 km</p></div></div>
                         <div class="flex gap-3 items-start"><span class="shrink-0 w-12 text-xs font-black text-rose-600 pt-0.5">09:30</span><div><p class="text-sm font-bold text-gray-800 dark:text-white">PHM Staffetta</p><p class="text-xs text-gray-500 dark:text-gray-400">Viale Risorgimento · subito dopo la mezza, non competitiva, in due</p></div></div>
                         <div class="flex gap-3 items-start"><span class="shrink-0 w-12 text-xs font-black text-rose-600 pt-0.5">09:45</span><div><p class="text-sm font-bold text-gray-800 dark:text-white">Minimaratona Pedibus</p><p class="text-xs text-gray-500 dark:text-gray-400">Pubblico Passeggio · ritrovo ore 09:00 · per UNICEF</p></div></div>
@@ -483,7 +483,7 @@
                         </div>
                         <div class="bg-gray-50 dark:bg-gray-700 p-2 rounded-xl">
                             <p class="font-bold text-gray-700 dark:text-gray-200">Dom 9 maggio</p>
-                            <p class="text-gray-500">07:00 - 16:00</p>
+                            <p class="text-gray-500">07:00 - 16:00<br>pettorali 07:00 - 09:00</p>
                         </div>
                     </div>
                 </div>
@@ -801,17 +801,18 @@ const elevData = [40.0, 39.5, 39.1, 37.1, 34.7, 34.7, 35.2, 35.7, 35.7, 36.2, 38
             { id: 'eta', question: 'Nel 2027 compi (o hai già compiuto) 18 anni?', info: 'Per la 21.097km si considera l\'anno di nascita, non la data esatta, come previsto dalle norme FIDAL', type: 'yesno', yes: 'residenza', no: 'result_minore' },
             { id: 'residenza', question: 'Sei residente in Italia?', type: 'yesno', yes: 'cittadinanza_res', no: 'cittadinanza_noRes' },
             { id: 'cittadinanza_res', question: 'Sei cittadino italiano?', type: 'yesno', yes: 'fidal_itRes', no: 'fidal_strRes' },
-            { id: 'fidal_itRes', question: 'Hai la tessera FIDAL in corso di validità?', type: 'yesno', yes: 'result_fidal', no: 'runcard_age_std' },
+            { id: 'fidal_itRes', question: 'Hai la tessera FIDAL in corso di validità?', type: 'yesno', yes: 'result_fidal', no: 'eps_std' },
             { id: 'fidal_strRes', question: 'Hai la tessera FIDAL in corso di validità?', type: 'yesno', yes: 'result_fidal', no: 'fedEstera_res' },
-            { id: 'fedEstera_res', question: 'Hai la tessera della federazione di atletica del tuo paese in corso di validità?', type: 'yesno', yes: 'result_fedEstera_cert', no: 'runcard_age_std' },
+            { id: 'fedEstera_res', question: 'Hai la tessera della federazione di atletica del tuo paese in corso di validità?', type: 'yesno', yes: 'result_fedEstera_res', no: 'eps_std' },
             { id: 'cittadinanza_noRes', question: 'Sei cittadino italiano?', type: 'yesno', yes: 'fidal_itNoRes', no: 'modo_noRes' },
             { id: 'fidal_itNoRes', question: 'Hai la tessera FIDAL in corso di validità?', type: 'yesno', yes: 'result_fidal', no: 'fedEstera_itNoRes' },
-            { id: 'fedEstera_itNoRes', question: 'Hai la tessera della federazione di atletica del paese in cui risiedi?', type: 'yesno', yes: 'result_fedEstera_cert', no: 'runcard_age_std' },
+            { id: 'fedEstera_itNoRes', question: 'Hai la tessera della federazione di atletica del paese in cui risiedi?', type: 'yesno', yes: 'result_fedEstera_noRes', no: 'eps_std' },
             { id: 'modo_noRes', question: 'Come vuoi partecipare?', type: 'choice', choices: [
                 { label: '🏅 Competitiva', sublabel: 'Gara ufficiale con classifica FIDAL', next: 'fedEstera_noRes_comp' },
-                { label: '🎽 Turistico-sportiva', sublabel: 'Nessuna tessera richiesta — solo autocertificazione', next: 'result_turistica_autocert' }
+                { label: '🎽 Turistico-sportiva', sublabel: 'Nessuna tessera — solo modulo di esclusione di responsabilità', next: 'result_turistica_autocert' }
             ]},
-            { id: 'fedEstera_noRes_comp', question: 'Hai la tessera della federazione di atletica del tuo paese in corso di validità?', type: 'yesno', yes: 'result_fedEstera_health', no: 'runcard_age_foreign' },
+            { id: 'fedEstera_noRes_comp', question: 'Hai la tessera della federazione di atletica del tuo paese in corso di validità?', type: 'yesno', yes: 'result_fedEstera_noRes', no: 'runcard_age_foreign' },
+            { id: 'eps_std', question: 'Sei tesserato con un Ente di Promozione Sportiva (EPS) e hai la RUNCARD EPS valida per il 2027?', type: 'yesno', yes: 'result_eps', no: 'runcard_age_std' },
             { id: 'runcard_age_std', question: 'Nel 2027 compi (o hai già compiuto) 20 anni?', info: 'La RUNCARD è valida solo per chi compie almeno 20 anni nel 2027, considerando l\'anno di nascita e non la data esatta, come previsto dall\'Art. 34 del regolamento RUNCARD', type: 'yesno', yes: 'result_runcard', no: 'result_fidal_only' },
             { id: 'runcard_age_foreign', question: 'Nel 2027 compi (o hai già compiuto) 20 anni?', info: 'La RUNCARD è valida solo per chi compie almeno 20 anni nel 2027, considerando l\'anno di nascita e non la data esatta, come previsto dall\'Art. 34 del regolamento RUNCARD', type: 'yesno', yes: 'result_runcard_health', no: 'result_no_runcard_foreign' }
         ];
@@ -827,29 +828,35 @@ const elevData = [40.0, 39.5, 39.1, 37.1, 34.7, 34.7, 35.2, 35.7, 35.7, 36.2, 38
                 ], link: { url: 'https://www.placentiahalfmarathon.it/asd-placentia-home/tesseramento/', text: 'Tesseramento ASD Placentia →' }},
                 opt2: { label: 'Opzione B — RUNCARD', docs: [
                     { icon: 'fa-credit-card', color: 'green', title: 'RUNCARD', desc: 'In corso di validità' },
-                    { icon: 'fa-stethoscope', color: 'rose', title: 'Certificato medico', desc: 'Idoneità agonistica per atletica leggera, valido in Italia', note: 'Non sono ammessi certificati diversi' }
+                    { icon: 'fa-stethoscope', color: 'rose', title: 'Certificato medico', desc: 'Idoneità agonistica specifica per l\'atletica leggera, valido al 9 maggio 2027', note: 'Non sono ammessi certificati per altre attività (podismo, corsa, ciclismo, ecc.)' }
                 ], link: { url: 'https://runcard.com/welcome', text: 'Ottieni la RUNCARD →' }}
             },
-            result_fedEstera_cert: { ok: true, title: 'Documenti necessari', docs: [
-                { icon: 'fa-id-card', color: 'amber', title: 'Tessera federazione estera', desc: 'In corso di validità — vale come idoneità agonistica' }
+            result_fedEstera_res: { ok: true, title: 'Documenti necessari', docs: [
+                { icon: 'fa-id-card', color: 'amber', title: 'Tessera federazione estera', desc: 'Federazione riconosciuta da World Athletics' },
+                { icon: 'fa-file-signature', color: 'indigo', title: 'Nullaosta o autocertificazione', desc: 'Nullaosta della tua federazione oppure autocertificazione (self-certification), scaricabile durante l\'iscrizione' },
+                { icon: 'fa-passport', color: 'purple', title: 'Solo extracomunitari', desc: 'Permesso di soggiorno o visto d\'ingresso' }
             ]},
-            result_fedEstera_health: { ok: true, title: 'Documenti necessari', docs: [
-                { icon: 'fa-id-card', color: 'amber', title: 'Tessera federazione estera', desc: 'In corso di validità — vale come idoneità agonistica' }
+            result_fedEstera_noRes: { ok: true, title: 'Documenti necessari', docs: [
+                { icon: 'fa-id-card', color: 'amber', title: 'Tessera federazione estera', desc: 'Federazione riconosciuta da World Athletics' },
+                { icon: 'fa-file-signature', color: 'indigo', title: 'Nullaosta o autocertificazione', desc: 'Nullaosta della tua federazione oppure autocertificazione (self-certification), scaricabile durante l\'iscrizione' },
+                { icon: 'fa-stethoscope', color: 'rose', title: 'Certificato medico', desc: 'Rilasciato nel paese di residenza e conforme alla normativa italiana: visita medica, esame completo delle urine, elettrocardiogramma a riposo e sotto sforzo, spirometria. Il modulo si scarica durante l\'iscrizione' },
+                { icon: 'fa-passport', color: 'purple', title: 'Solo extracomunitari', desc: 'Permesso di soggiorno o visto d\'ingresso' }
             ]},
-            result_fedEstera_turistica: { ok: true, title: 'Documenti necessari', docs: [
-                { icon: 'fa-id-card', color: 'amber', title: 'Tessera federazione estera', desc: 'In corso di validità — vale come idoneità agonistica' }
+            result_eps: { ok: true, title: 'Documenti necessari', docs: [
+                { icon: 'fa-credit-card', color: 'green', title: 'RUNCARD EPS', desc: 'In corso di validità per il 2027' },
+                { icon: 'fa-stethoscope', color: 'rose', title: 'Certificato medico', desc: 'Idoneità agonistica specifica per l\'atletica leggera, valido al 9 maggio 2027', note: 'Non sono ammessi certificati per altre attività (podismo, corsa, ciclismo, ecc.)' }
             ]},
-            result_turistica_autocert: { ok: true, title: 'Partecipazione turistico-sportiva', message: 'Non è richiesto nessun tesseramento né certificato medico. Al momento dell\'iscrizione dovrai compilare un\'autocertificazione online.', docs: [
-                { icon: 'fa-file-signature', color: 'indigo', title: 'Autocertificazione', desc: 'Da compilare online al momento dell\'iscrizione' }
-            ]},
+            result_turistica_autocert: { ok: true, title: 'Partecipazione turistico-sportiva', message: 'Solo per stranieri residenti all\'estero non tesserati. Nessun tesseramento. Pettorale differenziato, niente classifica generale (solo elenco alfabetico), premi o rimborsi.', docs: [
+                { icon: 'fa-file-signature', color: 'indigo', title: 'Modulo di esclusione di responsabilità', desc: 'Con dichiarazione di idoneità a un evento sportivo non agonistico, scaricabile dal sito' }
+            ], link: { url: 'https://www.placentiahalfmarathon.it/requisiti-di-partecipazione/', text: 'Scarica il modulo dal sito →' }},
             result_runcard_health: { ok: true, title: 'Documenti necessari', docs: [
-                { icon: 'fa-credit-card', color: 'green', title: 'RUNCARD', desc: 'In corso di validità' },
-                { icon: 'fa-stethoscope', color: 'rose', title: 'Certificato medico', desc: 'Idoneità agonistica per atletica leggera, valido in Italia', note: 'Non sono ammessi certificati diversi' }
+                { icon: 'fa-credit-card', color: 'green', title: 'RUNCARD', desc: 'In corso di validità al 9 maggio 2027' },
+                { icon: 'fa-stethoscope', color: 'rose', title: 'Certificato medico', desc: 'Rilasciato nel paese di residenza e conforme alla normativa italiana: visita medica, esame completo delle urine, elettrocardiogramma a riposo e sotto sforzo, spirometria. Il modulo si scarica durante l\'iscrizione' }
             ], link: { url: 'https://runcard.com/welcome', text: 'Ottieni la RUNCARD →' }},
             result_fidal_only: { ok: true, title: 'Documenti necessari', message: 'La tua età non è sufficiente per la RUNCARD (servono almeno 20 anni nel 2027, considerando l\'anno di nascita): puoi partecipare solo tesserandoti FIDAL.', docs: [
                 { icon: 'fa-id-card', color: 'blue', title: 'Tessera FIDAL', desc: 'Iscriviti a qualsiasi società affiliata FIDAL, inclusa ASD Placentia' }
             ], link: { url: 'https://www.placentiahalfmarathon.it/asd-placentia-home/tesseramento/', text: 'Tesseramento ASD Placentia →' }},
-            result_no_runcard_foreign: { ok: false, title: 'Competitiva non disponibile', message: 'Senza tessera della federazione di atletica del tuo paese e senza compiere almeno 20 anni nel 2027 (requisito RUNCARD), non è possibile partecipare alla 21.097km competitiva. Puoi comunque partecipare alla 21.097km turistico-sportiva, senza tesseramento né certificato medico.', docs: [] }
+            result_no_runcard_foreign: { ok: false, title: 'Competitiva non disponibile', message: 'Senza tessera della federazione di atletica del tuo paese e senza compiere almeno 20 anni nel 2027 (requisito RUNCARD), non è possibile partecipare alla 21.097km competitiva. Puoi comunque partecipare alla 21.097km turistico-sportiva, senza tesseramento, se sei straniero residente all\'estero.', docs: [] }
         };
 
         let wizardHistory = [];
@@ -938,7 +945,7 @@ const elevData = [40.0, 39.5, 39.1, 37.1, 34.7, 34.7, 35.2, 35.7, 35.7, 36.2, 38
                     ${result.message ? `<p class="text-gray-600 dark:text-gray-400">${result.message}</p>` : ''}
                     ${bodyHtml}
                 </div>
-                <p class="text-xs text-gray-400 text-center mt-2">Per i dettagli ufficiali consulta il regolamento della manifestazione</p>
+                <p class="text-xs text-gray-400 text-center mt-2">Per i dettagli ufficiali consulta il <a href="https://www.placentiahalfmarathon.it/30phm/regolamento/" target="_blank" class="underline">regolamento</a></p>
                 <button onclick="wizardReset()" class="w-full bg-blue-900 dark:bg-blue-800 text-white py-3 rounded-2xl font-bold mt-2"><i class="fas fa-redo mr-2"></i>Ricomincia</button>`;
         }
 
